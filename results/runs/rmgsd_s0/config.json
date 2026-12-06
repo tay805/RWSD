@@ -1,0 +1,204 @@
+{
+ "MODE": "train",
+ "RUN": "rmgsd",
+ "SEED": 0,
+ "RUN_TAG": "",
+ "DRIVE_MOUNT": "/content/gdrive",
+ "PROJECT_DIR": "USE_YOUR_PATH",
+ "DATA_SOURCES": [
+  "USE_YOUR_PATH/data/brats2023-part-1",
+  "USE_YOUR_PATH/data/brats2023-part-2"
+ ],
+ "WORK_DIR": "USE_YOUR_PATH/RMGSD",
+ "LOCAL_DIR": "/content/rmgsd_local",
+ "METRICS_DIR": "/content/BraTS-2023-Metrics",
+ "N_TRAIN": 300,
+ "N_VAL": 50,
+ "N_TEST": 150,
+ "SPLIT_SEED": 2026,
+ "PATCH": [
+  128,
+  128,
+  128
+ ],
+ "NUM_SAMPLES": 2,
+ "BATCH": 1,
+ "EPOCHS": 60,
+ "LR": 0.0002,
+ "WEIGHT_DECAY": 1e-05,
+ "VAL_EVERY": 5,
+ "NUM_WORKERS": 2,
+ "AMP": true,
+ "P_DROP": 0.5,
+ "KD_LAMBDA": 1.0,
+ "KD_T": 2.0,
+ "KD_WARMUP_FRAC": 0.1,
+ "ROI_DILATE": 5,
+ "GATE_FLOOR": 0.05,
+ "RELEVANCE_FROM": "dropout_s0",
+ "SW_OVERLAP_VAL": 0.25,
+ "SW_OVERLAP_TEST": 0.5,
+ "COMPUTE_HD95": true,
+ "TEST_RUNS": [
+  "dropout_s0",
+  "rmgsd_s0",
+  "uniform_sd_s0",
+  "full_s0"
+ ],
+ "PROPOSED": "rmgsd_s0",
+ "LESIONWISE_RUNS": [
+  "dropout_s0",
+  "rmgsd_s0"
+ ],
+ "LESIONWISE_SUBSETS": [
+  "all",
+  "no_t1c"
+ ],
+ "PILOT_EPOCHS": 3,
+ "USE_AMP": true,
+ "MODS": [
+  "t1n",
+  "t1c",
+  "t2w",
+  "t2f"
+ ],
+ "NICE": [
+  "T1",
+  "T1ce",
+  "T2",
+  "FLAIR"
+ ],
+ "REGIONS": [
+  "WT",
+  "TC",
+  "ET"
+ ],
+ "PATTERNS": [
+  [
+   1,
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   1,
+   1,
+   0
+  ],
+  [
+   1,
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   0,
+   1,
+   1
+  ],
+  [
+   0,
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   1,
+   0,
+   0
+  ],
+  [
+   1,
+   0,
+   1,
+   0
+  ],
+  [
+   1,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   1,
+   1,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   1,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   1
+  ]
+ ],
+ "PNAMES": [
+  "T1+T1ce+T2+FLAIR",
+  "T1+T1ce+T2",
+  "T1+T1ce+FLAIR",
+  "T1+T2+FLAIR",
+  "T1ce+T2+FLAIR",
+  "T1+T1ce",
+  "T1+T2",
+  "T1+FLAIR",
+  "T1ce+T2",
+  "T1ce+FLAIR",
+  "T2+FLAIR",
+  "T1",
+  "T1ce",
+  "T2",
+  "FLAIR"
+ ],
+ "FULL_IDX": 0,
+ "INCOMPLETE": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14
+ ],
+ "ECE_BINS": 15,
+ "run": "rmgsd"
+}
