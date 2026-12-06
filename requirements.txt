@@ -1,0 +1,8 @@
+torch
+monai>=1.3
+nibabel
+connected-components-3d
+numpy
+pandas
+scipy
+matplotlib
