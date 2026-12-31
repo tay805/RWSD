@@ -2,11 +2,11 @@
 
 If you use this code, data split or results, please cite:
 
-Shabir Ahmad Rather, Surjeet Singh Parihar and Tawseef Ahmed Teli, "Relevance-Weighted Self-Distillation for Brain Tumor Segmentation with Missing MRI Sequences," 2026. Code: https://github.com/tay805/RWSD
+Shabir Ahmad Rather, Surjeet Singh Parihar, Tawseef Ahmed Teli and Ashaq Hussain Shah, "Relevance-Weighted Self-Distillation for Brain Tumor Segmentation with Missing MRI Sequences," 2026. Code: https://github.com/tay805/RWSD
 
 ```bibtex
 @misc{rather2026rwsd,
-  author       = {Rather, Shabir Ahmad and Parihar, Surjeet Singh and Teli, Tawseef Ahmed},
+  author       = {Rather, Shabir Ahmad and Parihar, Surjeet Singh and Teli, Tawseef Ahmed and Shah, Ashaq Hussain},
   title        = {Relevance-Weighted Self-Distillation for Brain Tumor Segmentation with Missing MRI Sequences},
   year         = {2026},
   howpublished = {\url{https://github.com/tay805/RWSD}}

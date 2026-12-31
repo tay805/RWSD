@@ -1,6 +1,6 @@
 # RWSD: Relevance-Weighted Self-Distillation for Brain Tumor Segmentation with Missing MRI Sequences
 
-Code, data split and results for the paper *Relevance-Weighted Self-Distillation for Brain Tumor Segmentation with Missing MRI Sequences* by Shabir Ahmad Rather, Surjeet Singh Parihar and Tawseef Ahmed Teli.
+Code, data split and results for the paper *Relevance-Weighted Self-Distillation for Brain Tumor Segmentation with Missing MRI Sequences* by Shabir Ahmad Rather, Surjeet Singh Parihar, Tawseef Ahmed Teli and Ashaq Hussain Shah.
 
 RW-SD trains a single 3D segmentation network (MONAI SegResNet) that keeps working when one or more of the four MRI sequences (T1, T1ce, T2, FLAIR) are missing. During training, random sequences are removed, and the network is pulled toward its own prediction from the complete scan (self-distillation). The strength of this pull is set separately for each tumor region and each combination of missing sequences. It comes from a relevance matrix that measures, on validation data, how much of each region's Dice survives when sequences are removed. The network and its inference cost are those of a standard SegResNet.
 
