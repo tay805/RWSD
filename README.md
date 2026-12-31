@@ -9,8 +9,9 @@ RW-SD trains a single 3D segmentation network (MONAI SegResNet) that keeps worki
 | Path | Content |
 |---|---|
 | `RWSD_BrainTumor_Colab.ipynb` | The complete experiment notebook, with the outputs of the final executed run |
-| `data/split.json` | The fixed patient-level split (300 train / 50 validation / 150 test case IDs), the two excluded case IDs and the split seed. File locations are written as `USE_YOUR_PATH/...` |
-| `results/summary/` | All result tables (CSV), the case selection for the qualitative figure (JSON) and the figures produced by the notebook |
+| `data/split.json` | The fixed split (300 train / 50 validation / 150 test case IDs), the two excluded case IDs and the split seed. File locations are written as `USE_YOUR_PATH/...` |
+| `results/summary/` | All result tables (CSV), the case selection for the qualitative figure (JSON) and the figures produced by the notebook, on all 150 test cases |
+| `results/patient_disjoint/` | Results on the 144 test cases that share no patient with training or validation, as reported in the revised paper: paired statistics against every baseline (`wilcoxon_holm_disjoint.csv`) and Dice per sequence combination (`per_combination_disjoint.csv`) |
 | `results/runs/dropout_s0/relevance_validation_dice.csv` | The relevance matrix: validation Dice of the sequence-dropout model for every set of available sequences (as printed by the notebook, 3 decimals) |
 | `results/runs/rmgsd_s0_sharp_lam0.5/` | Configuration and the fixed relevance weights (`gate.csv`) of the final RW-SD model |
 | `results/runs/rmgsd_s0/` | Configuration of the linear-weighting ablation |
@@ -26,7 +27,9 @@ The notebook expects the data under `USE_YOUR_PATH/data/` and accepts any of the
 - the case folders unzipped (`BraTS-GLI-xxxxx-xxx/BraTS-GLI-xxxxx-xxx-t1n.nii.gz`, `-t1c`, `-t2w`, `-t2f`, `-seg`);
 - one or more `.zip` archives of those folders, which are read in place without extracting them (as in our runs: `brats2023-part-1` and `brats2023-part-2`).
 
-Our copy of the data contained 1,250 cases. Two cases (`BraTS-GLI-01462-000`, `BraTS-GLI-01486-000`) had empty segmentation files and were excluded automatically. From the remaining 1,248 cases, 500 were drawn with a fixed seed (2026) and split by patient into 300 training, 50 validation and 150 test cases. `data/split.json` lists them, so the same split can be reused exactly.
+Our copy of the data contained 1,250 cases. Two cases (`BraTS-GLI-01462-000`, `BraTS-GLI-01486-000`) had empty segmentation files and were excluded automatically. From the remaining 1,248 cases, 500 were drawn with a fixed seed (2026) and split into 300 training, 50 validation and 150 test cases. `data/split.json` lists them, so the same split can be reused exactly.
+
+Some BraTS 2023 patients were scanned at two time points (case IDs ending in `-000` and `-001`), and the split was drawn by case, not by patient. Six test cases belong to patients whose other scan is in the training set: `BraTS-GLI-00059-001`, `BraTS-GLI-00500-000`, `BraTS-GLI-00518-001`, `BraTS-GLI-00611-001`, `BraTS-GLI-00733-001` and `BraTS-GLI-01027-001`. The revised paper excludes them and reports all test results on the remaining 144 cases (140 patients). One validation case (`BraTS-GLI-00520-001`) shares a patient with a training case; validation data is used only for checkpoint selection and for the relevance matrix.
 
 ## Requirements
 
@@ -92,7 +95,18 @@ In the code, the relevance weights are called the *gate* (`gate.csv`, `GATE_POWE
 
 ## Results
 
-Test Dice on 150 cases, with all four sequences (complete) and averaged over the 14 combinations with at least one missing sequence (incomplete). From `results/summary/summary_dice.csv`:
+Test Dice on the 144 patient-disjoint test cases, as reported in the revised paper, with all four sequences (complete) and averaged over the 14 combinations with at least one missing sequence (incomplete). An asterisk marks a baseline that RW-SD beats significantly on the incomplete combinations (paired Wilcoxon, Holm-corrected; `results/patient_disjoint/wilcoxon_holm_disjoint.csv`):
+
+| Method | Complete WT | Complete TC | Complete ET | Incomplete WT | Incomplete TC | Incomplete ET |
+|---|---|---|---|---|---|---|
+| Sequence dropout | 0.907 | 0.876 | 0.842 | 0.834* | 0.714 | 0.628 |
+| Uniform SD (lambda=1) | 0.898 | 0.850 | 0.809 | 0.837* | 0.706* | 0.593* |
+| Uniform SD (lambda=0.85) | 0.901 | 0.867 | 0.824 | 0.841 | 0.711* | 0.599* |
+| Inverted weighting | 0.891 | 0.850 | 0.802 | 0.829* | 0.691* | 0.571* |
+| Linear weighting | 0.899 | 0.851 | 0.808 | 0.838* | 0.711* | 0.608* |
+| **RW-SD (ours)** | 0.908 | 0.877 | 0.842 | 0.842 | 0.719 | 0.629 |
+
+The same table on all 150 test cases, as produced by the notebook (`results/summary/summary_dice.csv`):
 
 | Method | Complete WT | Complete TC | Complete ET | Incomplete WT | Incomplete TC | Incomplete ET |
 |---|---|---|---|---|---|---|
